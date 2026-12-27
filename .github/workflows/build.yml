@@ -13,6 +13,6 @@ jobs:
       - name: inspect
         run: |
           CP=$(find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' | tr '\n' ':')
-          javap -p -cp "$CP" net.minecraft.world.level.biome.MultiNoiseBiomeSource net.minecraft.world.level.biome.BiomeSource net.minecraft.world.level.biome.BiomeManager\$NoiseBiomeSource net.minecraft.world.level.biome.Climate\$Sampler
+          javap -p -cp "$CP" net.minecraft.world.level.biome.BiomeResolver
       - uses: actions/upload-artifact@v4
         with: { name: realrivers, path: build/libs/*.jar }
