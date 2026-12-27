@@ -10,9 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.9.2' }
       - run: gradle build
-      - name: inspect
+      - name: smoke test
         run: |
-          CP=$(find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' | tr '\n' ':')
-          javap -p -cp "$CP" net.minecraft.world.level.biome.BiomeResolver
+          timeout 600 gradle runSmoke 2>&1 | tee smoke.log || true
+          ! grep -E 'Mixin apply .*failed|InvalidInjectionException|/ERROR\]|/FATAL\]|Exception in thread|Crash report' smoke.log
+          grep -E 'GameTest|game tests|required tests|Done \(' smoke.log
       - uses: actions/upload-artifact@v4
         with: { name: realrivers, path: build/libs/*.jar }

@@ -14,3 +14,14 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
 
 apply from: 'generate.gradle'
+
+// 自动测试用: Fabric 的 GameTest 服务端会真正启动游戏, 加载 Mixin 和数据包
+loom {
+    runs {
+        smoke {
+            server()
+            runDir 'build/smoke'
+            vmArg '-Dfabric-api.gametest'
+        }
+    }
+}
