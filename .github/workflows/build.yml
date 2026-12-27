@@ -10,5 +10,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.9.2' }
       - run: gradle build
+      - name: inspect
+        run: |
+          CP=$(find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' | tr '\n' ':')
+          javap -p -cp "$CP" net.minecraft.world.level.biome.MultiNoiseBiomeSource net.minecraft.world.level.biome.BiomeSource net.minecraft.world.level.biome.BiomeManager\$NoiseBiomeSource net.minecraft.world.level.biome.Climate\$Sampler
       - uses: actions/upload-artifact@v4
         with: { name: realrivers, path: build/libs/*.jar }
