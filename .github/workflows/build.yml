@@ -13,7 +13,8 @@ jobs:
       - name: smoke test
         run: |
           timeout 600 gradle runSmoke 2>&1 | tee smoke.log || true
-          ! grep -E 'Mixin apply .*failed|InvalidInjectionException|/ERROR\]|/FATAL\]|Exception in thread|Crash report' smoke.log
+          # 测试服务端没有 server.properties, 那一条报错是正常的
+          if grep -v 'server.properties' smoke.log | grep -E 'Mixin apply .*failed|InvalidInjectionException|/ERROR\]|/FATAL\]|Exception in thread|Crash report'; then exit 1; fi
           grep -E 'GameTest|game tests|required tests|Done \(' smoke.log
       - uses: actions/upload-artifact@v4
         with: { name: realrivers, path: build/libs/*.jar }
