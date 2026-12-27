@@ -1,0 +1,17 @@
+{
+  "item.realrivers.raw_carp": "Raw River Carp",
+  "item.realrivers.cooked_carp": "Cooked River Carp",
+  "item.realrivers.raw_piranha": "Raw Piranha",
+  "item.realrivers.cooked_piranha": "Cooked Piranha",
+  "item.realrivers.electric_organ": "Electric Organ",
+  "entity.realrivers.carp": "River Carp",
+  "entity.realrivers.piranha": "Red-bellied Piranha",
+  "entity.realrivers.electric_eel": "Electric Eel",
+  "entity.realrivers.sturgeon": "Chinese Sturgeon",
+  "entity.realrivers.porpoise": "Yangtze Finless Porpoise",
+  "biome.realrivers.yangtze_river": "Yangtze River",
+  "biome.realrivers.yellow_river": "Yellow River",
+  "biome.realrivers.amazon_river": "Amazon River",
+  "biome.realrivers.nile_river": "Nile",
+  "biome.realrivers.heilongjiang_river": "Amur River"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "realrivers",
+  "version": "0.1.0",
+  "name": "Real Rivers 真实河流",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.realrivers.RealRivers"
+    ],
+    "client": [
+      "com.example.realrivers.RealRiversClient"
+    ]
+  },
+  "mixins": [
+    "realrivers.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

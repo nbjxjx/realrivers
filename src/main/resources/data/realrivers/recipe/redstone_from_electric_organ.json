@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "realrivers:electric_organ"
+  ],
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 4
+  }
+}

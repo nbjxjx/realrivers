@@ -1,0 +1,17 @@
+{
+  "item.realrivers.raw_carp": "生河鲤",
+  "item.realrivers.cooked_carp": "熟河鲤",
+  "item.realrivers.raw_piranha": "生食人鱼",
+  "item.realrivers.cooked_piranha": "熟食人鱼",
+  "item.realrivers.electric_organ": "电鳗发电器官",
+  "entity.realrivers.carp": "河鲤",
+  "entity.realrivers.piranha": "红腹食人鱼",
+  "entity.realrivers.electric_eel": "电鳗",
+  "entity.realrivers.sturgeon": "中华鲟",
+  "entity.realrivers.porpoise": "长江江豚",
+  "biome.realrivers.yangtze_river": "长江",
+  "biome.realrivers.yellow_river": "黄河",
+  "biome.realrivers.amazon_river": "亚马逊河",
+  "biome.realrivers.nile_river": "尼罗河",
+  "biome.realrivers.heilongjiang_river": "黑龙江"
+}

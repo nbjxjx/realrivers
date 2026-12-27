@@ -1,0 +1,56 @@
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+import java.util.zip.ZipFile
+
+def outDir = layout.buildDirectory.dir('generated/rivers')
+
+def generate = tasks.register('generateFromVanilla') {
+    outputs.dir(outDir)
+    outputs.upToDateWhen { false }
+    doLast {
+        def mark = 'data/minecraft/worldgen/biome/river.json'
+        def jar = configurations.compileClasspath.files.find { f ->
+            f.name.endsWith('.jar') && new ZipFile(f).withCloseable { it.getEntry(mark) != null }
+        }
+        if (jar == null) throw new GradleException('找不到含原版数据的 Minecraft jar')
+        new ZipFile(jar).withCloseable { zip ->
+            def read = { String p -> zip.getInputStream(zip.getEntry(p)).getText('UTF-8') }
+            def write = { String p, String text ->
+                def f = outDir.get().file(p).asFile
+                f.parentFile.mkdirs()
+                f.setText(text, 'UTF-8')
+            }
+
+            // 河流群系: id -> [水色, 温度, 降水量]
+            def rivers = [
+                yangtze    : ['#5f8f7a', 0.8, 0.8],
+                yellow     : ['#c8a04a', 0.6, 0.3],
+                amazon     : ['#7a5a32', 0.95, 0.9],
+                nile       : ['#4f8a8b', 1.8, 0.0],
+                heilongjiang: ['#2f3b46', 0.25, 0.6],
+            ]
+            rivers.each { id, v ->
+                def biome = new JsonSlurper().parseText(read(mark))
+                biome.effects.water_color = v[0]
+                biome.temperature = v[1]
+                biome.downfall = v[2]
+                if (id == 'nile') biome.has_precipitation = false
+                write("data/realrivers/worldgen/biome/${id}_river.json", JsonOutput.prettyPrint(JsonOutput.toJson(biome)))
+            }
+
+            def swap = { String text, String fish ->
+                text.replace('"minecraft:cooked_salmon"', "\"realrivers:cooked_${fish}\"")
+                    .replace('"minecraft:salmon"', "\"realrivers:raw_${fish}\"")
+            }
+            ['carp', 'piranha'].each { fish ->
+                ['', '_from_smoking', '_from_campfire_cooking'].each { s ->
+                    write("data/realrivers/recipe/cooked_${fish}${s}.json", swap(read("data/minecraft/recipe/cooked_salmon${s}.json"), fish))
+                }
+                def loot = read('data/minecraft/loot_table/entities/salmon.json')
+                    .replace('"minecraft:entities/salmon"', "\"realrivers:entities/${fish}\"")
+                write("data/realrivers/loot_table/entities/${fish}.json", swap(loot, fish))
+            }
+        }
+    }
+}
+sourceSets.main.resources.srcDir(generate)
